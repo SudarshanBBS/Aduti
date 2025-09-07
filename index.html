@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You Aditi ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffdde1, #ff80ab);
+    }
+
+    /* Common Section Style */
+    .section {
+      display: none;
+      height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .section.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 0 0 15px #ff4081, 0 0 25px #ff80ab;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4081; }
+      to { text-shadow: 0 0 25px #ff80ab, 0 0 35px #ff4081; }
+    }
+
+    .quote {
+      margin-top: 15px;
+      font-size: 1.2em;
+      color: #fff;
+      max-width: 600px;
+      line-height: 1.6em;
+      font-style: italic;
+      text-shadow: 0 0 5px #ff80ab;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      background: #ff4081;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff80ab;
+      transition: transform 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Emoji Rain */
+    .emoji {
+      position: absolute;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      from { transform: translateY(-10vh); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Welcome Screen */
+    #welcome {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      transition: opacity 1s ease;
+    }
+
+    #welcome h1 {
+      color: #fff;
+      font-size: 2.5em;
+      text-shadow: 0 0 10px #ff4081, 0 0 20px #ff80ab;
+    }
+
+    #enterBtn {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 30px;
+      background: #ff4081;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff80ab;
+      transition: transform 0.3s;
+    }
+
+    #enterBtn:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Page -->
+  <div id="welcome">
+    <h1>Welcome My Princess 👑</h1>
+    <button id="enterBtn">Enter 💖</button>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section active" id="section1">
+    <h1>I Love You Aditi ❤️</h1>
+    <div class="quote">💖 "Tum meri zindagi ka sabse khoobsurat ehsaas ho..."</div>
+    <button class="btn" onclick="nextSection(2)">Next ➡️</button>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section" id="section2">
+    <h1>🌹 Tum meri Muskaan ho 🌹</h1>
+    <div class="quote">"Har pal tumhari muskaan meri duniya roshan karti hai..."</div>
+    <button class="btn" onclick="nextSection(3)">Next ➡️</button>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section" id="section3">
+    <h1>🍫 Tum meri Mithaas ho 🍫</h1>
+    <div class="quote">"Tum meri mithaas ho, tum meri pehchaan ho..."</div>
+    <button class="btn" onclick="nextSection(4)">Next ➡️</button>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section" id="section4">
+    <h1>✨ Hamesha Tumhari ✨</h1>
+    <div class="quote">"Meri har dua tumse shuru hoti hai, aur tumpe hi khatm..."</div>
+    <button class="btn" onclick="restart()">❤️ Phir Se ❤️</button>
+  </div>
+
+  <script>
+    const welcome = document.getElementById("welcome");
+    const sections = document.querySelectorAll(".section");
+
+    // Enter button
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      welcome.style.opacity = "0";
+      setTimeout(() => {
+        welcome.style.display = "none";
+      }, 1000);
+    });
+
+    // Section change
+    function nextSection(num) {
+      sections.forEach(s => s.classList.remove("active"));
+      document.getElementById("section" + num).classList.add("active");
+    }
+
+    function restart() {
+      sections.forEach(s => s.classList.remove("active"));
+      document.getElementById("section1").classList.add("active");
+    }
+
+    // Emoji rain effect
+    const emojiSets = {
+      1: ["💖","🌸","✨"],
+      2: ["🌹","💫","❤️"],
+      3: ["🍫","💝","💕"],
+      4: ["✨","💍","💞"]
+    };
+
+    function createEmoji() {
+      const activeSection = [...sections].findIndex(s => s.classList.contains("active")) + 1;
+      if (!activeSection) return;
+
+      const e = document.createElement("div");
+      e.className = "emoji";
+      e.innerText = emojiSets[activeSection][Math.floor(Math.random() * emojiSets[activeSection].length)];
+      e.style.left = Math.random() * window.innerWidth + "px";
+      e.style.fontSize = Math.random() * 25 + 20 + "px";
+      e.style.top = "-50px";
+      e.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(e);
+
+      setTimeout(() => e.remove(), 7000);
+    }
+
+    setInterval(createEmoji, 400);
+  </script>
+</body>
+</html>
